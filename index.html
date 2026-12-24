@@ -56,6 +56,16 @@ details summary{cursor:pointer;font-weight:500;color:var(--soft);min-height:44px
 .words{list-style:none;margin:0;padding:0}.words li{display:flex;align-items:center;gap:8px 10px;border-top:1px solid var(--edge);padding-block:5px}.words li b{font-weight:600}.words li span{color:var(--soft);flex:1}.words li em{font-style:normal;font-weight:500;color:var(--ok)}.words li>i{display:none;font-style:normal;background:var(--tile);color:var(--ink);border-radius:5px;min-width:26px;text-align:center;font-weight:500}.words.got li>i{background:var(--tile);color:var(--ink)}
 mark.ar{border-radius:6px;padding:1px 7px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.lab mark.ar{padding:0 5px}.ar.en{background:#1f5fd0;color:#fff}.ar.ei{background:#ff9cc6;color:#3d0a24}.ar.et{background:#6a7180;color:#fff}.key.ar{box-shadow:none;font-weight:600}.lab mark.ar:first-child{margin-left:-3px}
 .words button{all:unset;cursor:pointer;font-weight:600;padding-block:4px}.words .ask{font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:8px 0}.words button:focus-visible{outline:3px solid var(--yel)}
+/* phones: the reply comes straight after the text field */
+@media(max-width:640px){#play:not([hidden]){display:contents}#panel>*{order:3}#panel>:first-child,#f{order:0}#msg{order:1;scroll-margin:12px}#play .row:not(#f){order:2}}
+/* while the phone's keyboard is open: picture, text field and reply only (see "phone keyboard" below) */
+.typing header,.typing #exits,.typing #panel>:first-child{display:none!important}
+.typing #stage{gap:0;padding-top:0}.typing #pic{width:var(--pw);margin-inline:auto;border-radius:0}
+.typing #left{margin-inline:-16px;background:#0003}.typing #play:not([hidden]){display:contents}.typing #panel>*{order:3}
+.typing #f{order:0}.typing #msg{order:1}.typing #play .row:not(#f){order:2}
+.typing #w,.typing #f .go{min-height:44px}.typing #msg{line-height:1.3}.typing #msg .row{margin-top:5px;gap:6px}.typing #msg .key{min-height:40px}
+.typing #panel{margin-inline:-16px;border-radius:0;padding:8px 12px 14px;gap:8px}.typing #msg.yes{padding:6px 10px}
+.typing.side #stage{grid-template-columns:auto minmax(0,1fr)}.typing.side #left{margin-right:0}.typing.side #panel{margin-left:0}
 @media(max-width:640px){.words li>i{display:inline-block}#track{flex-wrap:wrap}#track div{flex:0 0 100%!important;gap:2px!important}#track i.new{margin-left:4px!important}}
 h3{font-size:19px}
 @media(min-width:960px){#stage{grid-template-columns:minmax(0,1fr) 340px}#left{max-width:calc((100vh - 150px)*1.58);min-width:560px;width:100%;margin-inline:auto}#panel{max-height:max(560px,calc(100vh - 90px));overflow-y:auto}}
@@ -897,7 +907,7 @@ const art=v=>v.bg+v.o.map(o=>`<g data-k="${o.k}" transform="translate(${o.x} ${o
 const svg=(v,lab)=>`<svg viewBox="0 0 1200 760" ${lab?`role="img" aria-label="${lab}"`:'aria-hidden="true"'}>${art(v)}</svg>`;
 // the walk from place to place, and the things you can open inside a scene
 const TOUR=['sov','bad','kjokken','stue','hage','gata','aasted','disk','bakerom','garnbutikk','salong','lek','dam','piknik','savanne','vinter','fjelltur','strand','klasserom','skrivebord','mote','julebord','gym','bar','bank','kabin','vaer','regnbue','mai'];
-const SUB={kjol:{of:'kjokken',x:838,y:262,dir:'down',open:'Open the fridge',shut:'Close the fridge'},skuff:{of:'kjokken',x:322,y:552,dir:'up',open:'Open the drawer',shut:'Close the drawer'},bil:{of:'gata',x:560,y:512,dir:'down',open:'Get in the car',shut:'Get out of the car'},pult:{of:'klasserom',x:1010,y:556,dir:'down',open:'Look at the desk',shut:'Back to the classroom'},veske:{of:'salong',x:122,y:462,dir:'down',open:'Open the purse',shut:'Close the purse'}};
+const SUB={kjol:{of:'kjokken',x:838,y:262,dir:'down',open:'Open the fridge',shut:'Close the fridge'},skuff:{of:'kjokken',x:322,y:552,dir:'up',open:'Open the drawer',shut:'Close the drawer'},bil:{of:'gata',x:560,y:512,dir:'down',open:'Get in the car',shut:'Get out of the car'},pult:{of:'klasserom',x:1010,y:716,dir:'up',open:'Look at the desk',shut:'Back to the classroom'},veske:{of:'salong',x:122,y:726,dir:'up',open:'Open the purse',shut:'Close the purse'}};
 const COL={Huset:'#2447a8',Byen:'#3b4a68',Bakeriet:'#a52a53',Garnbutikken:'#75502a',Parken:'#1b6140',Dyrehagen:'#5c3c91',Fjellet:'#4d5f2c',Kontoret:'#0d6470',Skolen:'#ab4218',Flyet:'#4d5158',Været:'#2c6f9e',Kysten:'#12608c',Neglesalongen:'#8a2c70','17. mai':'#a3161f',Treningssenteret:'#23272e',Baren:'#63202c',Banken:'#6b5710',Hagen:'#2f7a3a'},PEN=PLACES;
 
 let best={};try{best=JSON.parse(localStorage.getItem('hvaserdu')||'{}')||{}}catch{}
@@ -1507,7 +1517,7 @@ function draw(){
  $('exits').innerHTML=way?trackBar():SUB[S.v]?`<button class="post l" data-go="${SUB[S.v].of}">${left}<span><b>${SUB[S.v].shut}</b></span></button>`:post(TOUR[(at+T-1)%T],'l')+post(TOUR[(at+1)%T],'r');
  if(!S.end){const P=$('pic').getBoundingClientRect();$('pic').insertAdjacentHTML('beforeend',vo.filter(o=>!S.got[o.k]&&seen(o.k).length).map(o=>{const q=$('pic').querySelector(`g[data-k="${o.k}"]`).getBoundingClientRect(),y=Math.min((q.bottom-P.top)/P.height*100+3,o.ly/7.6+9);return`<button class="lab clue${S.sel==o.k?' on':''}" data-pick="${esc(o.k)}" data-x="${o.lx/wide()*100}" data-y="${y}">${esc(clue(o.k))}</button>`}).join(''));place()}
  if(!S.end)$('pic').insertAdjacentHTML('beforeend',Object.entries(SUB).filter(([k,q])=>q.of==S.v&&!A).map(([k,q])=>`<button class="hot ${q.dir}" data-go="${k}" style="left:${q.x/wide()*100}%;top:${q.y/7.6}%"><span>${q.open}</span></button>`).join('')+(way?`<button class="hot exit ${side?'side down':way.dir}${lock?' shut':''}" data-on="1" style="left:${(side?1300:way.x)/wide()*100}%;top:${(way.door?way.door[2]-478:side?196:way.y)/7.6}%"><span>${lock?`${lock} ${lock==1?'point':'points'} to go`:way.go}</span></button>`:''));
- $('pic').classList.toggle('open',!!way&&!lock||S.end);place();
+ $('pic').classList.toggle('open',!!way&&!lock||S.end);place();if(typing)keys();
  $('trip').hidden=!A;$('map').hidden=!!A;if(A){trip();saveAdv()}
  document.querySelectorAll('.view').forEach(b=>{const q=best[b.dataset.map];b.setAttribute('aria-current',b.dataset.map==S.v);b.querySelector('span').innerHTML=q?`${q.n} of ${main(b.dataset.map).length} named<br>${outOf(q.p,tot(b.dataset.map))} points`:`${main(b.dataset.map).length} things to name<br>${tot(b.dataset.map)} points to get`});
 }
@@ -1521,22 +1531,49 @@ function place(){
    if(ox>0&&oy>0&&!(a.fix&&b.fix)){moved=1;if(oy<=ox){const s=(a.y<=b.y?1:-1)*(oy/2+.3);if(a.fix)b.y+=2*s;else if(b.fix)a.y-=2*s;else{a.y-=s;b.y+=s}}else{const s=(a.x<=b.x?1:-1)*(ox/2+.3);if(a.fix)b.x+=2*s;else if(b.fix)a.x-=2*s;else{a.x-=s;b.x+=s}}}}
   for(const a of L)if(!a.fix){a.x=Math.max(a.w/2+2,Math.min(w-a.w/2-2,a.x));a.y=Math.max(a.h/2+2,Math.min(h-a.h/2-2,a.y))}
   if(!moved)break}
- for(const a of L)if(a.fix){const q=Math.max(a.w/2,Math.min(w-a.w/2,a.x));a.n.style.left=q+'px';a.n.style.top=Math.max(a.h/2-8,a.y)+'px'}else{a.n.style.left=a.x+'px';a.n.style.top=a.y+'px'}
+ for(const a of L)if(a.fix){const q=Math.max(a.w/2,Math.min(w-a.w/2,a.x));a.n.style.left=q+'px';a.n.style.top=Math.min(h-(a.h-24)/2-2,Math.max(a.h/2-8,a.y))+'px'}else{a.n.style.left=a.x+'px';a.n.style.top=a.y+'px'}
 }
 setNums([75,180,12,340,18,54,150,7,1000,63]);
 $('places').innerHTML=Object.keys(COL).map(q=>`<div class="place" data-n="${Object.values(V).filter(v=>v.place==q).length}" style="--c:${COL[q]};--n:${Object.values(V).filter(v=>v.place==q).length}"><h3><b lang="nb">${q}</b><i lang="en">${PEN[q]}</i></h3><div class="views">${Object.entries(V).filter(([,v])=>v.place==q).map(([k,v])=>`<button class="view" data-map="${k}">${svg(v).replace('<svg ',`<svg id="th-${k}" `)}<div><b lang="nb">${v.nb}</b><i lang="en">${v.en}</i><span></span></div></button>`).join('')}</div></div>`).join('');
 $('f').addEventListener('submit',ev=>{ev.preventDefault();const q=$('w').value;isWord(q)||!isVerb(q)?guess(q):act(q);$('w').value='';if(!$('play').hidden)$('w').focus({preventScroll:true})});
 document.addEventListener('toggle',ev=>{if(ev.target.id=='named')S.open2=ev.target.open;if(ev.target.id=='doing'&&!S.end)openActs=ev.target.open},true);
+// a finger is wider than a ring or a needle: near a small thing, a tap means the small thing
+const touch=matchMedia('(pointer:coarse)');
+function nearest(x,y,hit){
+ const size=q=>Math.max(q.width,q.height),h=hit?.getBoundingClientRect();
+ if(h&&Math.min(h.width,h.height)<50)return hit;
+ let to=hit,min=h?8:16;
+ for(const n of $('pic').querySelectorAll('g[data-k]')){const q=n.getBoundingClientRect();
+  if(n==hit||!q.width||Math.min(q.width,q.height)>=26||size(q)>=60||h&&q.width*q.height>h.width*h.height*.6)continue;
+  const d=Math.hypot(Math.max(q.left-x,0,x-q.right),Math.max(q.top-y,0,y-q.bottom));
+  if(d<min){min=d;to=n}}
+ return to}
+const reply=()=>{if(!typing)$('msg').scrollIntoView({block:'nearest',behavior:'smooth'})};
+// phone keyboard: while it is open, fit picture, text field and reply into the space above it
+const vv=window.visualViewport,room=()=>vv?vv.height*vv.scale:innerHeight;
+let typing=false,since=0,full={};
+function keys(){
+ const wd=innerWidth,h=room(),on=touch.matches&&!$('play').hidden&&document.activeElement==$('w');full[wd]=Math.max(full[wd]||0,h);
+ const up=h<full[wd]*.82,want=on&&(up||Date.now()-since<900),was=typing;
+ typing=want;document.body.classList.toggle('typing',want);
+ if(want){const free=up?h:full[wd]*.48,side=wd>free*1.7,b=$('pic').querySelector('svg').viewBox.baseVal,ph=side?free:Math.max(104,free-60-Math.min(98,free*.33));
+  document.body.classList.toggle('side',side);document.body.style.setProperty('--pw',Math.round(Math.min(side?wd*.6:wd,ph*b.width/b.height))+'px');
+  if(!was||keys.h!=h)window.scrollTo({top:0});keys.h=h}
+ if(was!=want)place()}
+$('w').addEventListener('focus',()=>{if(!typing){since=Date.now();setTimeout(keys,950)}keys()});
+$('w').addEventListener('blur',()=>setTimeout(keys,250));
+vv?.addEventListener('resize',keys);
+document.addEventListener('mousedown',ev=>{if(typing&&!ev.target.closest('#w,dialog'))ev.preventDefault()});
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('button'),d=b?.dataset;
  if(!b&&ev.target.closest('#pic [data-on]'))return wayOn();
- if(!b){const n=ev.target.closest('#pic g[data-k]');if(n&&!S.end){const k=n.dataset.k;if(S.got[k]){say(show(k));return}S.sel=k;S.msg=`<span class="pick">${enT(k)}</span><b class="upto">${upTo(k)}</b>`;draw();if(matchMedia('(pointer:fine)').matches)$('w').focus({preventScroll:true})}return}
+ if(!b){const n=ev.target.closest('#pic')&&(touch.matches?nearest(ev.clientX,ev.clientY,ev.target.closest('#pic g[data-k]')):ev.target.closest('#pic g[data-k]'));if(n&&!S.end){const k=n.dataset.k;if(S.got[k]){say(show(k));return}S.sel=k;S.msg=`<span class="pick">${enT(k)}</span><b class="upto">${upTo(k)}</b>`;draw();if(matchMedia('(pointer:fine)').matches)$('w').focus({preventScroll:true});else reply()}return}
  if(d.art){if(S.got[d.for]?.b==null){article(d.for,d.art)}$('w').focus({preventScroll:true})}
- else if(d.pick){S.sel=d.pick;S.msg=`<span class="pick">${enT(d.pick)}</span> <b class="clue">${esc(clue(d.pick))}</b>`;draw();if(matchMedia('(pointer:fine)').matches)$('w').focus({preventScroll:true})}
+ else if(d.pick){S.sel=d.pick;S.msg=`<span class="pick">${enT(d.pick)}</span> <b class="clue">${esc(clue(d.pick))}</b>`;draw();if(matchMedia('(pointer:fine)').matches)$('w').focus({preventScroll:true});else reply()}
  else if(d.ask){S.msg=`${nbT(show(d.ask))}:${askRow(d.ask)}`;draw();$('panel').scrollTop=0}
  else if(d.go&&A&&S.end)step();else if(d.go)move(d.go);else if(d.map)move(d.map,true);else if(d.say)say(d.say);
  else if(b.id=='snd'){mute=!mute;if(mute)hush();try{localStorage.setItem('hvaserdu-mute',mute?'1':'0')}catch{}draw();if(!mute)for(const a of actsOf(S.v))if(S.on?.[a.id]==1)play(a,true)}
- else if(b.id=='hint')hint();else if(b.id=='fin')endRound();else if(b.id=='on')A?step():load(S.to);else if(d.on)wayOn();else if(d.mode)setMode(d.mode);else if(b.id=='newadv'||b.id=='newadv2')newAdv();else if(b.id=='again')load(S.v,S.up);
+ else if(b.id=='hint'){hint();if(touch.matches)reply()}else if(b.id=='fin')endRound();else if(b.id=='on')A?step():load(S.to);else if(d.on)wayOn();else if(d.mode)setMode(d.mode);else if(b.id=='newadv'||b.id=='newadv2')newAdv();else if(b.id=='again')load(S.v,S.up);
 });
 const setGoal=n=>{GOAL=Math.max(10,Math.min(300,n));try{localStorage.setItem('hvaserdu-goal',GOAL)}catch{}showGoal();if(A&&!A.done&&!S.end){if(stop()&&pts()<Math.min(GOAL,tot(S.v)))S.open=0;opens();draw()}},
 showGoal=()=>{$('goal').textContent=GOAL;$('goal-m').disabled=GOAL<=10;$('goal-p').disabled=GOAL>=300;$('goal-r').hidden=GOAL==60};
