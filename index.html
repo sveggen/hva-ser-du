@@ -21,7 +21,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;bo
 <body>
 <style>
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:14px 10px}
-h1{font-size:clamp(32px,4vw,44px)}#mode{margin-left:auto}
+h1{display:flex;align-items:center;gap:.3em;font-size:clamp(31px,4vw,44px);font-weight:700;letter-spacing:-.015em;line-height:1;white-space:nowrap}h1 b{color:var(--yel);font-weight:700;margin-left:.02em}.flag{height:1.22em;width:auto;margin-top:.1em;flex:none;overflow:visible;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 2px 5px #0005)}#mode{margin-left:auto}
 #score{display:flex;gap:10px}.sc{position:relative;background:#14182a;color:#fff;border-radius:12px;padding:6px 14px 7px;display:grid;grid-template-columns:auto auto 1fr;gap:0 10px;align-items:baseline;line-height:1.2}.sc span{font-size:14px;grid-column:1/3;opacity:.85}.sc .pb{grid-column:3;text-align:right;white-space:nowrap;padding-left:14px}.sc b{font-size:25px;font-weight:600}.sc em{font-style:normal;font-weight:600;font-size:17px}.sc .won{color:#6fe3a4}.sc .lost{color:#ff9488}.sc .won+.lost{margin-left:0}
 @media(min-width:960px){#sc1{min-width:210px}}@media(max-width:959px){#score{width:100%}.sc{flex:1}}
 .sc .fly{position:absolute;right:10px;bottom:4px;font-size:24px;pointer-events:none;animation:k-fly2 1.6s ease-out both}@keyframes k-fly2{0%{transform:translateY(16px) scale(.6);opacity:0}25%{transform:none;opacity:1}70%{opacity:1}to{transform:translateY(-26px);opacity:0}}
@@ -38,6 +38,11 @@ dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);paddi
 .post{display:flex;align-items:center;gap:12px;background:var(--yel);color:#211b05;border-radius:0;min-height:64px;line-height:1.2;max-width:49%;text-align:left}.post svg{flex:none}
 .post.l{clip-path:polygon(24px 0,100% 0,100% 100%,24px 100%,0 50%);padding:8px 18px 8px 26px}.post.r{clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%);padding:8px 26px 8px 18px;text-align:right;margin-left:auto}
 .post b,.post i{display:block}.post b{font-size:18px;font-weight:600}.post i{font-size:15px}.post:hover,.post:focus-visible{background:#fff}
+/* the English word, in a bubble on the thing you picked */
+.eng{position:absolute;translate:-50% -50%;z-index:3;pointer-events:none;width:max-content;max-width:min(260px,60%);background:#ffd23f;color:#14182a;border-radius:12px;padding:6px 14px 7px;font-size:20px;font-weight:600;line-height:1.15;text-align:center;box-shadow:0 0 0 2px #14182a,0 5px 14px #0006}
+.eng::before{content:"";position:absolute;left:calc(50% + var(--a,0px));margin-left:-9px;border:9px solid transparent}.eng.above::before{top:calc(100% + 1px);border-top-color:#14182a;border-bottom:0}.eng.below::before{bottom:calc(100% + 1px);border-bottom-color:#14182a;border-top:0}
+.eng.pop{animation:eng .28s cubic-bezier(.3,1.6,.6,1)}@keyframes eng{from{transform:scale(.6);opacity:0}}@media(prefers-reduced-motion:reduce){.eng.pop{animation:none}}
+@media(max-width:640px){.eng{font-size:16px;padding:4px 10px 5px;border-radius:10px}.eng::before{border-width:7px;margin-left:-7px}.eng.above::before{border-bottom:0}.eng.below::before{border-top:0}}
 .hot{position:absolute;translate:-50% -50%;min-height:0;padding:0;background:none}.hot span{position:relative;display:block;background:#14182ab8;color:#fff;border-radius:99px;padding:4px 11px;font-size:13px;font-weight:500;line-height:1.25;white-space:nowrap;transition:background .15s}.hot:hover span,.hot:focus-visible span{background:#14182a}
 .hot span::before{content:"";position:absolute;left:50%;margin-left:-5px;border:5px solid transparent;transition:border-color .15s}.hot.up span::before{bottom:100%;border-bottom-color:#14182ab8}.hot.down span::before{top:100%;border-top-color:#14182ab8}.hot.up:hover span::before{border-bottom-color:#14182a}.hot.down:hover span::before{border-top-color:#14182a}
 .hot::after{content:"";position:absolute;inset:-14px}
@@ -46,7 +51,7 @@ dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);paddi
 #panel>*{flex:none}#panel h2{font-size:28px}#panel .sub{color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .acts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.acts li{background:var(--tile);border-radius:8px;padding:4px 10px;font-size:15px}.acts .did,.words.got li{background:light-dark(#d5f3e2,#12492f)}.words.got li{padding-inline:8px}.acts .miss{background:light-dark(#fff0b8,#57480f)}
-#play{display:grid;gap:10px}#play .key{flex:1}#snd,#set{background:#ffffff26;padding:0;width:48px;align-self:center;display:grid;place-items:center}
+#play{display:grid;gap:10px}#play .key{flex:1}#hint,#fin{display:flex;align-items:center;justify-content:center;gap:7px}.ic{width:21px;height:21px;flex:none}@media(max-width:374px){header.in{column-gap:10px}h1{font-size:26px}#hint,#fin{padding-inline:4px;gap:5px;font-size:15px;white-space:nowrap}.ic{width:18px;height:18px}}#snd,#set{background:#ffffff26;padding:0;width:48px;align-self:center;display:grid;place-items:center}
 details summary{cursor:pointer;font-weight:500;color:var(--soft);min-height:44px;display:flex;align-items:center;gap:8px}details summary::before{content:"";border:6px solid transparent;border-left:8px solid currentColor;margin-right:-2px;transition:transform .2s}details[open] summary::before{transform:rotate(90deg) translateX(3px)}summary::-webkit-details-marker{display:none}
 #w::placeholder{font-size:17px}
 #w{flex:1 1 150px;min-height:50px;font-size:20px;border:0;border-radius:10px;background:var(--tile);box-shadow:inset 0 0 0 1.5px var(--edge);padding:6px 14px}
@@ -70,7 +75,7 @@ mark.ar{border-radius:6px;padding:1px 7px 2px;box-decoration-break:clone;-webkit
 h3{font-size:19px}
 @media(min-width:960px){#stage{grid-template-columns:minmax(0,1fr) 340px}#left{max-width:calc((100vh - 150px)*1.58);min-width:560px;width:100%;margin-inline:auto}#panel{max-height:max(560px,calc(100vh - 90px));overflow-y:auto}}
 </style>
-<header class="in"><h1 lang="nb">Hva ser du?</h1><div id="mode" role="group" aria-label="Game mode"><button data-mode="free">Explore</button><button data-mode="adv">Adventure</button></div><button id="snd"></button><button id="set" aria-label="Settings" title="Settings"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="13" cy="13" r="7" stroke-width="3"/><path d="M13 1.500v5M13 19.500v5M1.500 13h5M19.500 13h5M4.900 4.900l3.500 3.500M17.600 17.600l3.500 3.500M21.100 4.900l-3.500 3.500M8.400 17.600l-3.500 3.500" stroke-width="3.600"/></svg></button><div id="score"></div></header>
+<header class="in"><h1 lang="nb"><svg class="flag" viewBox="0 0 48 44" aria-hidden="true"><defs><clipPath id="bub"><path d="M8 1H40A7 7 0 0 1 47 8V28.400A7 7 0 0 1 40 35.400H20L10.500 43V35.400H8A7 7 0 0 1 1 28.400V8A7 7 0 0 1 8 1Z"/></clipPath></defs><g clip-path="url(#bub)"><path fill="#ba0c2f" d="M0 0H48V44H0Z"/><path fill="#fff" d="M13.500 0H22.200V44H13.500ZM0 13.800H48V22.500H0Z"/><path fill="#00205b" d="M15.700 0H20V44H15.700ZM0 16H48V20.300H0Z"/></g></svg><span>Hva ser du<b>?</b></span></h1><div id="mode" role="group" aria-label="Game mode"><button data-mode="free">Explore</button><button data-mode="adv">Adventure</button></div><button id="snd"></button><button id="set" aria-label="Settings" title="Settings"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="13" cy="13" r="7" stroke-width="3"/><path d="M13 1.500v5M13 19.500v5M1.500 13h5M19.500 13h5M4.900 4.900l3.500 3.500M17.600 17.600l3.500 3.500M21.100 4.900l-3.500 3.500M8.400 17.600l-3.500 3.500" stroke-width="3.600"/></svg></button><div id="score"></div></header>
 <dialog id="settings" aria-labelledby="set-h"><div class="top"><h2 id="set-h">Settings</h2><button class="key" id="set-x">Close</button></div>
 <h3>Adventure</h3><p id="goal-l">Points you need in a scene to move on</p>
 <div class="goal" role="group" aria-labelledby="goal-l"><button class="key" id="goal-m" aria-label="10 points fewer">−</button><output id="goal">60</output><button class="key" id="goal-p" aria-label="10 points more">+</button><button class="key" id="goal-r">Back to 60</button></div>
@@ -81,7 +86,7 @@ h3{font-size:19px}
 <div><h2 id="vn" lang="nb"></h2><p class="sub"><i id="ve" lang="en"></i><span id="cnt"></span></p></div>
 <div id="play">
 <form id="f" class="row"><input id="w" lang="nb" placeholder="A word or an action" aria-label="A word or an action in Norwegian" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="go">Enter</button></form>
-<div class="row"><button class="key" id="hint">Hint</button><button class="key" id="fin">Finish round</button></div>
+<div class="row"><button class="key" id="hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#ffd23f" d="M8.500 15.500C6.700 14.200 5.500 12 5.500 9.500a6.500 6.500 0 0 1 13 0c0 2.500-1.200 4.700-3 6v1.700h-7Z"/><path d="M9.500 21h5"/></svg>Hint</button><button class="key" id="fin"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21.500V3"/><path fill="#fff" d="M5 4H20V14H5Z"/><path fill="currentColor" stroke="none" d="M5 4h5v3.300H5ZM15 4h5v3.300h-5ZM10 7.300h5v3.400h-5ZM5 10.700h5V14H5ZM15 10.700h5V14h-5Z"/></svg>Finish round</button></div>
 </div>
 <div id="msg" aria-live="polite"></div>
 <div id="acts"></div>
@@ -110,12 +115,12 @@ h3{font-size:19px}
 .done *{animation-delay:-5s!important}.still,.still *{animation-play-state:paused!important}.f-boot{animation:k-boot 3s linear both}@keyframes k-boot{0%,85%{opacity:1}to{opacity:0}}.f-drop{animation:k-drop .7s linear infinite}.f-rain{animation:k-rain .8s linear infinite}.f-steam{animation:k-steam 2.4s linear infinite}.f-float{animation:k-float 2.6s ease-out infinite}.f-float,.f-puff,.f-in,.f-road,.f-swirl{transform-box:fill-box;transform-origin:center}.f-cross{animation:k-cross 3.4s linear infinite}.f-spin{animation:k-spin 1.1s linear infinite}.f-gust{animation:k-gust .8s linear infinite}.f-pulse{animation:k-pulse 1.1s ease-in-out infinite}.f-puff{animation:k-puff .9s ease-out infinite}.f-splash{animation:k-splash 1s ease-out 2}.f-write{animation:k-write 1.4s linear both}.f-paper{animation:k-paper 1.4s steps(7) both}.f-burst{animation:k-burst 1.5s ease-out both}.f-ball{animation:k-ball .8s linear both}.f-splat{animation:k-in .3s .8s both}.f-in{animation:k-in .3s ease-out both;transform-origin:50% 100%}.f-road{transform-origin:0 -68px;transform-box:view-box;animation:k-road .9s linear infinite}.f-swirl{animation:k-swirl .7s linear infinite}
 .f-shutl{transform-origin:-146px 0;animation:k-close .9s both}.f-shutr{transform-origin:146px 0;animation:k-close .9s both}.f-doorl,.f-doorr{transition:none}.f-doorl{transform-origin:-84px 0;animation:k-lift 1.2s both}.f-doorr{transform-origin:82px 0;animation:k-lift 1.2s both}@keyframes k-lift{from{transform:none}to{transform:scaleX(.12)}}
 #pic g.fx-shake>g:not(.fx),#pic g.fx-hop>g:not(.fx),#pic g.fx-wiggle>g:not(.fx),#pic g.fx-swing>g:not(.fx),#pic g.fx-eat>g:not(.fx),#pic g.fx-drive>g:not(.fx),#pic g.fx-fly>g:not(.fx),#pic g.fx-run>g:not(.fx),#pic g.fx-roll>g:not(.fx),#pic g.fx-bounce>g:not(.fx),#pic g.fx-toss>g:not(.fx),#pic g.fx-squash>g:not(.fx),#pic g.fx-flip>g:not(.fx),#pic g.fx-snip>g:not(.fx),#pic g.fx-turn>g:not(.fx),#pic g.fx-wipe>g:not(.fx),#pic g.fx-scrub>g:not(.fx),#pic g.fx-dig>g:not(.fx),#pic g.fx-sweep>g:not(.fx),#pic g.fx-row>g:not(.fx),#pic g.fx-passl>g:not(.fx),#pic g.fx-passr>g:not(.fx),#pic g.fx-steer>g:not(.fx){transform-box:fill-box;transform-origin:center}
-#pic g.fx-shake>g:not(.fx){animation:k-shake .28s linear infinite}#pic g.fx-hop>g:not(.fx){animation:k-hop .5s ease-in-out 10}#pic g.fx-wiggle>g:not(.fx),#pic g.fx-scrub>g:not(.fx),#pic g.fx-dig>g:not(.fx){animation:k-wiggle .5s ease-in-out 10}#pic g.fx-swing>g:not(.fx){animation:k-swing 1.25s ease-in-out 4;transform-origin:50% 0}#pic g.fx-sweep>g:not(.fx){animation:k-swing .714s ease-in-out 7;transform-origin:50% 0}#pic g.fx-eat>g:not(.fx){animation:k-eat 1.2s ease-in both}#pic g.fx-drive>g:not(.fx){animation:k-drive 5s ease-in-out}#pic g.fx-row>g:not(.fx){animation:k-roll 1s ease-in-out 5}#pic g.fx-fly>g:not(.fx){animation:k-fly 2.5s ease-in-out 2}#pic g.fx-run>g:not(.fx){animation:k-run 2.5s ease-in-out 2}#pic g.fx-roll>g:not(.fx){animation:k-roll .714s ease-in-out 7}#pic g.fx-bounce>g:not(.fx){animation:k-bounce 1.667s ease-in-out 3}#pic g.fx-toss>g:not(.fx){animation:k-toss 1.667s ease-in-out 3}#pic g.fx-squash>g:not(.fx){animation:k-squash .625s ease-in-out 8}#pic g.fx-flip>g:not(.fx){animation:k-flip .714s ease-in-out 7}#pic g.fx-snip>g:not(.fx){animation:k-snip .3125s ease-in-out 16}#pic g.fx-turn>g:not(.fx){animation:k-turn .625s linear 8}#pic g.fx-wipe>g:not(.fx){animation:k-wipe 1.4s ease-in-out infinite;transform-origin:50% 100%}#pic g.fx-steer>g:not(.fx){animation:k-steer 1.6s ease-in-out infinite}#pic g.fx-passl>g:not(.fx){animation:k-passl 2.6s ease-in infinite}#pic g.fx-passr>g:not(.fx){animation:k-passr 3.1s ease-in infinite}
+#pic g.fx-shake>g:not(.fx){animation:k-shake .28s linear infinite}#pic g.fx-hop>g:not(.fx){animation:k-hop .5s ease-in-out 10}#pic g.fx-wiggle>g:not(.fx),#pic g.fx-scrub>g:not(.fx),#pic g.fx-dig>g:not(.fx){animation:k-wiggle .5s ease-in-out 10}#pic g.fx-swing>g:not(.fx){animation:k-swing 1.25s ease-in-out 4;transform-origin:50% 0}#pic g.fx-sweep>g:not(.fx){animation:k-swing .714s ease-in-out 7;transform-origin:50% 0}#pic g.fx-bite>g:not(.fx){animation:k-bite .55s ease-out;transform-origin:50% 100%}@keyframes k-bite{25%{transform:rotate(-9deg) scale(1.08)}45%{transform:rotate(7deg) scale(.95,1.03)}70%{transform:rotate(-3deg)}}.f-crumb{opacity:0;animation:k-crumb .8s cubic-bezier(.2,.5,.7,1)}@keyframes k-crumb{0%{opacity:1}45%{opacity:1;transform:translate(calc(var(--dx)*.6),-26px)}to{opacity:0;transform:translate(var(--dx),46px)}}#pic g.fx-eat>g:not(.fx){animation:k-eat 1.2s ease-in both}#pic g.fx-drive>g:not(.fx){animation:k-drive 5s ease-in-out}#pic g.fx-row>g:not(.fx){animation:k-roll 1s ease-in-out 5}#pic g.fx-fly>g:not(.fx){animation:k-fly 2.5s ease-in-out 2}#pic g.fx-run>g:not(.fx){animation:k-run 2.5s ease-in-out 2}#pic g.fx-roll>g:not(.fx){animation:k-roll .714s ease-in-out 7}#pic g.fx-bounce>g:not(.fx){animation:k-bounce 1.667s ease-in-out 3}#pic g.fx-toss>g:not(.fx){animation:k-toss 1.667s ease-in-out 3}#pic g.fx-squash>g:not(.fx){animation:k-squash .625s ease-in-out 8}#pic g.fx-flip>g:not(.fx){animation:k-flip .714s ease-in-out 7}#pic g.fx-snip>g:not(.fx){animation:k-snip .3125s ease-in-out 16}#pic g.fx-turn>g:not(.fx){animation:k-turn .625s linear 8}#pic g.fx-wipe>g:not(.fx){animation:k-wipe 1.4s ease-in-out infinite;transform-origin:50% 100%}#pic g.fx-steer>g:not(.fx){animation:k-steer 1.6s ease-in-out infinite}#pic g.fx-passl>g:not(.fx){animation:k-passl 2.6s ease-in infinite}#pic g.fx-passr>g:not(.fx){animation:k-passr 3.1s ease-in infinite}
 #pic g.fx-out>g:not(.fx)>path:nth-of-type(-n+2){opacity:0}#pic g.fxgone{opacity:0}#pic g.fx-stow>g:not(.fx){transition:transform 1s ease-in-out}#pic g.fx-stow[data-k=sokk]>g:not(.fx){transform:translate(520px,-228px)}#pic g.fx-stow[data-k=sko]>g:not(.fx){transform:translate(316px,-168px)}#pic g.fx-door>g:not(.fx){transition:transform .8s;transform:scaleX(.18);transform-origin:-90px 0}
 .hot.no{animation:k-no .4s}@keyframes k-no{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}#pic .way{cursor:pointer}.leaf{transition:transform .9s cubic-bezier(.5,0,.3,1)}#pic.open .leaf{transform:scaleX(.16)}
 .hot.exit:not(.shut) span{background:var(--yel);color:#14182a}.hot.exit.up:not(.shut) span::before{border-bottom-color:var(--yel)}.hot.exit.down:not(.shut) span::before{border-top-color:var(--yel)}
 .hot.side span{white-space:normal;width:max-content;max-width:124px;text-align:center}@media(max-width:640px){.hot.side span{max-width:92px}}
-.cd+#exits{display:none}.cd{margin-top:12px;background:#14182a;color:#fff;border:2px solid var(--yel);border-radius:14px;padding:6px 18px;display:flex;align-items:center;gap:12px;white-space:nowrap}.cd div{flex:1;white-space:normal;line-height:1.3}.cd strong{font-size:20px;font-weight:600}.cd em{display:block;font-style:normal}.cd span{opacity:.8;font-size:15px}.recap{background:var(--tile);border-radius:10px;padding:10px 14px}.recap .vs{margin:0}.recap small{font-size:inherit}.recap summary{padding:6px 0;cursor:pointer}.upto{display:block;font-size:14px;margin-top:2px}.pick{display:block;font-size:22px;font-weight:600;line-height:1.3}.vs{font-weight:600}.vs.up{color:var(--ok)}#pause{background:var(--yel);color:#211b05;font-weight:600;display:flex;align-items:center;gap:8px;padding:6px 14px}.cd b{font-size:34px;line-height:1;font-weight:600;color:var(--yel);min-width:.7em;text-align:center}@media(max-width:640px){.cd{padding:8px 12px;font-size:15px}.cd strong{font-size:17px}.cd span{font-size:13px}.cd b{font-size:24px}}
+.cd+#exits{display:none}.cd{margin-top:12px;background:#14182a;color:#fff;border:2px solid var(--yel);border-radius:14px;padding:6px 18px;display:flex;align-items:center;gap:12px;white-space:nowrap}.cd div{flex:1;white-space:normal;line-height:1.3}.cd strong{font-size:20px;font-weight:600}.cd em{display:block;font-style:normal}.cd span{opacity:.8;font-size:15px}.recap{background:var(--tile);border-radius:10px;padding:10px 14px}.recap .vs{margin:0}.recap small{font-size:inherit}.recap summary{padding:6px 0;cursor:pointer}.upto{display:block;font-size:14px;margin-top:2px}.pick{display:inline-block;font-size:23px;line-height:1.25;background:#ffd23f;color:#14182a;border-radius:10px;padding:3px 12px 4px;margin-right:6px}.pick i,.eng i{font-weight:600}.typing .pick{font-size:19px}.vs{font-weight:600}.vs.up{color:var(--ok)}#pause{background:var(--yel);color:#211b05;font-weight:600;display:flex;align-items:center;gap:8px;padding:6px 14px}.cd b{font-size:34px;line-height:1;font-weight:600;color:var(--yel);min-width:.7em;text-align:center}@media(max-width:640px){.cd{padding:8px 12px;font-size:15px}.cd strong{font-size:17px}.cd span{font-size:13px}.cd b{font-size:24px}}
 #track{width:100%;display:flex;align-items:center;gap:14px;min-height:44px}#track p{flex:none;font-weight:500}#track div{flex:1;display:flex;gap:4px}#track i.new{margin-left:9px}#track i{flex:1;height:12px;border-radius:4px;background:#ffffff33}#track i.did{background:var(--yel)}#track i.now{background:#fff}
 #trip{margin-top:36px;padding-block:40px 52px;background:light-dark(#fff,#11141d);color:var(--ink)}#trip h2{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
 #sum{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:14px}#sum div{color:var(--soft)}#sum b{font-size:34px;font-weight:600;line-height:1.1;color:var(--ink);margin-right:8px}
@@ -1043,7 +1048,7 @@ const ACTS=`
 kjokken>vann|kran|turn on the tap|tap|water|{på} vannet/krana/kranen/springen~vann/kran
 kjokken>kaffe|kaffetrakter|make some coffee|steam shake|bubble|lag kaffe;kok kaffe;{på} kaffetrakteren/kaffemaskinen~kaffetrakter/kaffemaskin
 kjokken>skap|kjøleskap|open the fridge|fridge|click|{åpne} kjøleskapet/kjøleskapsdøra/kjøleskapsdøren~kjøleskap
-kjokken>eple|eple|eat the apple|eat|crunch|spis eplet~eple;spis opp eplet
+kjokken>eple|eple|eat the apple|bite|crunch|spis eplet~eple;spis opp eplet
 kjokken>vindu|vindu|open the window|window breeze:gardin|wind1|{åpne} vinduet~vindu
 kjokken>lys|lampe|turn off the light|dark|click|{slukk} lyset/lampa/lampen~lys/lampe
 skuff>saks|saks|cut with the scissors|snip|snip|klipp med saksa/saksen~saks
@@ -1065,7 +1070,7 @@ sov>sov|seng|go to sleep|dark say:Zzz|snore|legg deg;gå og legg deg;sov;gå til
 sov>vindu|vindu|open the window|window breeze:gardin|wind1|{åpne} vinduet~vindu
 sov>lys|lampe|turn off the light|dark|click|{slukk} lyset/lampa/lampen~lys/lampe
 kjol>melk|melk|drink the milk|hop say:Glugg_glugg!|slurp|drikk melka/melken~melk;drikk litt melk
-kjol>eple|eple|eat the apple|eat|crunch|spis eplet~eple;spis opp eplet
+kjol>eple|eple|eat the apple|bite|crunch|spis eplet~eple;spis opp eplet
 kjol>kake|kake|taste the cake|hop hearts|crunch|smak på kaka/kaken~kake;spis kaka/kaken~kake
 bad>dusj|dusj|turn on the shower|shower|water|{på} dusjen/vannet~dusj/vann;ta en dusj
 bad>do|toalett|flush the toilet|swirl|flush|trekk ned;trekk ned i do/toalettet;skyll ned;spyl ned
@@ -1308,6 +1313,15 @@ snowball:()=>`<g class="f-ball">${c(0,0,16,'#fff')}</g>`+`<g class="f-splat">${r
 banana:()=>g(W.banan[2],'translate(44 66) scale(.5) rotate(-20)'),
 door:()=>''};
 const bubbleOf=(x,k)=>{const s=x.replaceAll('_',' '),w=s.length*17+44,o=obj(k),y=k=='hav'||k=='dam'?-70:-(o.opt.say||110);return`<g class="f-say" transform="rotate(${-(o.opt.a||0)}) scale(${(1/o.s).toFixed(2)})"><g class="f-in">${r(-w/2,y-56,w,58,'#fff',20)}${p(`M-14 ${y-4}L0 ${y+24} 14 ${y-4}Z`,'#fff')}${t(0,y-16,s,32,'#14182a')}</g></g>`};
+// eating an apple: every time takes another bite, down to the core. [x,y,radius] of the tooth marks
+const BITES=[[[30,-24,11],[39,-9,13],[36,9,13]],[[-31,-23,11],[-40,-7,13],[-37,11,13]],[[22,-7,13],[23,12,13],[23,30,12],[-23,-5,13],[-24,14,13],[-23,31,12]]];
+function bite(n){
+ const o=n.querySelector(':scope>g:not(.fx)');if(!o)return;const b=Math.min(3,(+n.dataset.b||0)+1);n.dataset.b=b;
+ n.classList.add('fx-bite');
+ setTimeout(()=>{if(!n.isConnected)return;n.querySelectorAll('.bt').forEach(x=>x.remove());
+  const all=BITES.slice(0,b).flat(),ring=q=>all.map(([x,y,z])=>`<circle cx="${x}" cy="${y}" r="${z+q}"`).join(' fill="#000"/>')+' fill="#000"/>';
+  o.insertAdjacentHTML('beforeend',`<g class="bt"><clipPath id="btc">${ring(6)}</clipPath><mask id="btm" maskUnits="userSpaceOnUse" x="-80" y="-80" width="160" height="160"><rect x="-80" y="-80" width="160" height="160" fill="#fff"/>${ring(0)}</mask><path clip-path="url(#btc)" d="M0-18C-14-32-40-24-38 4-36 30-14 40 0 32 14 40 36 30 38 4 40-24 14-32 0-18Z" fill="#fff1c9"/>${b>2?'<ellipse cx="-4" cy="8" rx="2.500" ry="5" fill="#6b4423"/><ellipse cx="5" cy="10" rx="2.500" ry="5" fill="#6b4423"/>':''}</g>`);
+  o.setAttribute('mask','url(#btm)')},170)}
 const nodeOf=k=>document.querySelector(`#pic>svg g[data-k="${k}"]`);
 const PASS={tre:'passl',sol:'',elg:'passr',skilt:'passr',ratt:'steer',hånd:'steer',bil:'wiggle'};
 function show2(a,silent){
@@ -1315,6 +1329,7 @@ function show2(a,silent){
  const ms=a.keep||/^(eat|stow)/.test(a.fx[0])?0:LASTS,tag=(s,where=n,first)=>{if(!s)return;const q=document.createElementNS('http://www.w3.org/2000/svg','g');q.setAttribute('class','fx');q.dataset.fx=a.id;q.setAttribute('pointer-events','none');q.innerHTML=s;first?where.prepend(q):where.append(q)};
  for(const f of a.fx){const[x,arg]=f.split(':');
   if(x=='say'){if(!silent)a.fx.includes('dark')?tag(g(bubbleOf(arg,a.k),n.getAttribute('transform')),n.parentNode):tag(bubbleOf(arg,a.k),n);continue}
+  if(x=='bite'){bite(n);const d=(+n.dataset.b||1)==2?-1:1;tag(rep([[34,-22],[44,-10],[40,-30]],([a,b],i)=>`<circle class="f-crumb" style="--dx:${d*(26+i*13)}px;animation-delay:${.17+i*.05}s" cx="${d*a}" cy="${b}" r="${4-i*.7}" fill="${i==1?RD:'#fff1c9'}"/>`));continue}
   if(x=='dark'){tag(r(0,0,1400,760,'#0a1030a6'),n.parentNode);continue}
   if(x=='closet'){tag(g(LAY.closet(),n.getAttribute('transform')),n.parentNode);n.classList.add('fxgone');continue}
   if(x=='door'){tag(r(-90,-212,180,426,'#9fd4ee')+p('M-90 60Q-20 10 90 50V214H-90Z','#7cb35a')+p('M-20 214L-4 40H8L50 214Z','#e2c48c'),n,true);nodeOf('skilt')?.classList.add('fxgone')}
@@ -1472,7 +1487,7 @@ function hint(){
  const left=k=>[...face(k)].map((_,i)=>i).filter(i=>face(k)[i]!=' '&&!seen(k).includes(i)),can=un.filter(o=>left(o.k).length>1),fresh=can.filter(o=>!seen(o.k).length),from=fresh.length?fresh:can;if(!from.length)return;
  const o=can.find(q=>q.k==S.sel)||from[Math.random()*from.length|0];
  (S.hint[o.k]??=[]).push(left(o.k)[0]);
- S.sel=o.k;S.tried++;S.msg=`<b class="clue">${esc(clue(o.k))}</b> ${enT(o.k)}, ${face(o.k).replace(/ /g,'').length} letters. −1 point.`;keep();draw();
+ S.sel=o.k;S.tried++;S.msg=`<span class="pick">${enT(o.k)}</span> <b class="clue">${esc(clue(o.k))}</b> <span class="upto">${face(o.k).replace(/ /g,'').length} letters. −1 point.</span>`;keep();draw();
 }
 function load(v,up){halt();dropWait();
  const back=S.up?.v==v?S.up:null;S=back||fresh(v);if(back)S.msg='';if(up)S.up=up;
@@ -1487,7 +1502,7 @@ function move(v,map){
  if(SUB[v]?.of==S.v&&!S.end)return load(v,S);
  if(S.end||(map&&!S.tried&&!Object.keys(S.got).length))return load(v,SUB[v]&&S.up);
  const left=main(S.v).map((o,i)=>[o,i]).filter(([o])=>!S.got[o.k]);
- recap=`<div class="recap"><b>${esc(V[S.v].nb)}</b>: ${outOf(pts(),tot(S.v))} points<p class="vs${pts()>(S.prev||0)?' up':''}">${versus()}</p>${left.length?`<details><summary>${left.length} missed</summary><ul class="words">${left.map(([o])=>`<li>${nbT(names(o)[0])}<span>${enT(o.k)}</span></li>`).join('')}</ul></details>`:''}</div>`;
+ recap=left.length?`<div class="recap"><details><summary><span>${left.length} missed in <b lang="nb">${esc(V[S.v].nb)}</b></span></summary><ul class="words">${left.map(([o])=>`<li>${nbT(names(o)[0])}<span>${enT(o.k)}</span></li>`).join('')}</ul></details></div>`:'';
  load(v,SUB[v]&&S.up);
 }
 function finish(to){hush();S.end=true;S.to=to||(inside()?SUB[S.v].of:A?nextUp()||'sov':TOUR[(TOUR.indexOf(S.v)+1)%TOUR.length]);S.sel=null;S.msg='';draw();window.scrollTo({top:0});$('on').focus({preventScroll:true})}
@@ -1498,7 +1513,7 @@ const twin=o=>S.got[o.k]&&names(o)[0]!=show(o.k);
 const item=(o,i)=>`<li><i>${i+1}</i><button lang="nb" data-say="${esc(names(o)[0])}">${arT(names(o)[0])}</button><span><i lang="en">${esc(eng(o.k))}</i></span>${S.got[o.k]?`${S.got[o.k].b==null&&!S.end?`<button class="ask" data-ask="${esc(o.k)}">Add article</button>`:''}<em>${S.got[o.k].p+(S.got[o.k].b?5:0)}</em>`:''}${(q=>q?`<small>also <span lang="nb">${arT(q)}</span></small>`:'')(names(o)[1])}</li>`;
 function draw(){
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.mode=='adv')==!!A));
- if(A?.done){speaker();$('trip').hidden=false;$('map').hidden=true;$('pic').querySelectorAll('.lab,.hot').forEach(x=>x.remove());saveAdv();return ending()}
+ if(A?.done){speaker();$('trip').hidden=false;$('map').hidden=true;$('pic').querySelectorAll('.lab,.hot,.eng').forEach(x=>x.remove());saveAdv();return ending()}
  const way=stop(),side=way&&(way.door||way.gate),lock=way?need():0;
  const v=V[S.v],vo=list(S.v),n=main(S.v).length,got=vo.map((o,i)=>[o,i]).filter(([o])=>S.got[o.k]),miss=vo.map((o,i)=>[o,i]).filter(([o])=>!S.got[o.k]&&!o.opt.x),all=!miss.length,hit=n-miss.length;
  $('vn').textContent=v.nb;$('ve').textContent=v.en;$('cnt').textContent=`${hit} of ${n} named`;
@@ -1508,7 +1523,7 @@ function draw(){
  if(S.end)$('msg').innerHTML=`<dl><div><dt>Points here</dt><dd>${outOf(now,tot(S.v))}</dd></div><div><dt>${now>S.prev&&S.prev?'Old high score':'High score'}</dt><dd>${S.prev||hi}</dd></div></dl><p class="vs${now>(S.prev||0)?' up':''}">${versus()}</p>${hintsOf(S)?`<p>${hintsOf(S)} ${hintsOf(S)==1?'hint':'hints'}: −${hintsOf(S)}</p>`:''}<div class="row"><button class="go" id="on">${way?esc(way.go):`${S.up?.v==S.to?'Back to':'Go to'} ${esc(V[S.to].en.replace(/^[TI]/,x=>x.toLowerCase()))}`} →</button><button class="key" id="again">Play this again</button></div>`;
  else $('msg').innerHTML=(S.msg||TIP[S.v]||(A?.i?'':1)&&`Name things, like ${nbT('en stol')}, or do things, like <b lang="nb">åpne vinduet</b>. Harder words give more points. Stuck? Tap something, then Hint (−1 point).`)+(all?' <b>That’s everything in the picture!</b>':'');
  yes();$('lists').innerHTML=(S.end&&miss.length?`<h3 style="margin-block:4px 8px">${miss.length} missed</h3><ul class="words">${miss.map(x=>item(...x)).join('')}</ul>`:'')+(got.length?`<details id="named"${S.open2?' open':''}><summary>${got.length} ${got.length==1?'word':'words'} named</summary><ul class="words got">${(S.end?got:[...got].sort((a,b)=>Object.keys(S.got).indexOf(b[0].k)-Object.keys(S.got).indexOf(a[0].k))).map(x=>item(...x)).join('')}</ul></details>`:'');
- $('pic').querySelectorAll('.lab,.hot').forEach(x=>x.remove());
+ $('pic').querySelectorAll('.lab,.hot,.eng').forEach(x=>x.remove());
  $('pic').insertAdjacentHTML('beforeend',vo.map((o,i)=>S.got[o.k]&&!(wait[o.k]&&!S.end)||S.end&&!o.opt.x?`<button class="lab${twin(o)?' two duo':/^\w\w\//.test(show(o.k))?' two':/^(en|ei|et) /.test(show(o.k))?' ar '+show(o.k).slice(0,2):S.got[o.k]?'':' miss'}${S.end&&S.got[o.k]?' hit':''}" lang="nb" data-say="${esc(show(o.k))}" data-x="${o.lx/wide()*100}" data-y="${o.ly/7.6}"><i>${i+1}</i><b>${twin(o)?names(o).map(q=>`<span>${arT(q)}</span>`).join(''):/^\w\w\//.test(show(o.k))?arA(show(o.k)):esc(show(o.k))}</b></button>`:'').join(''));
  place();
  $('pic').querySelectorAll('g[data-k]').forEach(x=>x.classList.toggle('sel',x.dataset.k==S.sel));
@@ -1517,21 +1532,29 @@ function draw(){
  $('exits').innerHTML=way?trackBar():SUB[S.v]?`<button class="post l" data-go="${SUB[S.v].of}">${left}<span><b>${SUB[S.v].shut}</b></span></button>`:post(TOUR[(at+T-1)%T],'l')+post(TOUR[(at+1)%T],'r');
  if(!S.end){const P=$('pic').getBoundingClientRect();$('pic').insertAdjacentHTML('beforeend',vo.filter(o=>!S.got[o.k]&&seen(o.k).length).map(o=>{const q=$('pic').querySelector(`g[data-k="${o.k}"]`).getBoundingClientRect(),y=Math.min((q.bottom-P.top)/P.height*100+3,o.ly/7.6+9);return`<button class="lab clue${S.sel==o.k?' on':''}" data-pick="${esc(o.k)}" data-x="${o.lx/wide()*100}" data-y="${y}">${esc(clue(o.k))}</button>`}).join(''));place()}
  if(!S.end)$('pic').insertAdjacentHTML('beforeend',Object.entries(SUB).filter(([k,q])=>q.of==S.v&&!A).map(([k,q])=>`<button class="hot ${q.dir}" data-go="${k}" style="left:${q.x/wide()*100}%;top:${q.y/7.6}%"><span>${q.open}</span></button>`).join('')+(way?`<button class="hot exit ${side?'side down':way.dir}${lock?' shut':''}" data-on="1" style="left:${(side?1300:way.x)/wide()*100}%;top:${(way.door?way.door[2]-478:side?196:way.y)/7.6}%"><span>${lock?`${lock} ${lock==1?'point':'points'} to go`:way.go}</span></button>`:''));
+ if(S.sel&&!S.end&&!S.got[S.sel])$('pic').insertAdjacentHTML('beforeend',`<div class="eng${engAt==S.v+S.sel?'':' pop'}" aria-hidden="true">${enT(S.sel)}</div>`);engAt=S.v+(S.sel||'');
  $('pic').classList.toggle('open',!!way&&!lock||S.end);place();if(typing)keys();
  $('trip').hidden=!A;$('map').hidden=!!A;if(A){trip();saveAdv()}
  document.querySelectorAll('.view').forEach(b=>{const q=best[b.dataset.map];b.setAttribute('aria-current',b.dataset.map==S.v);b.querySelector('span').innerHTML=q?`${q.n} of ${main(b.dataset.map).length} named<br>${outOf(q.p,tot(b.dataset.map))} points`:`${main(b.dataset.map).length} things to name<br>${tot(b.dataset.map)} points to get`});
 }
+let engAt='';
 // keep labels inside the picture and off each other
 function place(){
  const P=$('pic'),w=P.clientWidth,h=P.clientHeight;if(!w)return;
  const L=[...P.querySelectorAll('.lab')].map(n=>({n,w:n.offsetWidth+4,h:n.offsetHeight+3,x:n.dataset.x*w/100,y:n.dataset.y*h/100}));
  for(const H of P.querySelectorAll('.hot'))L.push({n:H,fix:1,w:H.offsetWidth+6,h:H.offsetHeight+24,x:(H.dataset.l??=parseFloat(H.style.left))*w/100,y:(H.dataset.t??=parseFloat(H.style.top))*h/100});
+ const E=P.querySelector('.eng'),G=E&&P.querySelector('g.sel');
+ if(G){const p=P.getBoundingClientRect(),q=G.getBoundingClientRect(),ew=E.offsetWidth,eh=E.offsetHeight,cx=Math.max(0,Math.min(w,(q.left+q.right)/2-p.left)),x=Math.max(ew/2+4,Math.min(w-ew/2-4,cx)),up=q.top-p.top-eh/2-12,dn=q.bottom-p.top+eh/2+12;
+  const hit=y=>L.some(a=>a.fix&&Math.abs(a.x-x)<(a.w+ew)/2&&Math.abs(a.y-y)<(a.h-16+eh)/2),fits=y=>y>=eh/2+3&&y<=h-eh/2-3;
+  const y=fits(up)&&!hit(up)?up:fits(dn)&&!hit(dn)?dn:fits(up)?up:fits(dn)?dn:Math.max(eh/2+4,up+eh+24);
+  E.className=E.className.replace(/ ?(above|below|in)\b/g,'')+(y==up?' above':y==dn?' below':' in');E.style.left=x+'px';E.style.top=y+'px';E.style.setProperty('--a',Math.max(14-ew/2,Math.min(ew/2-14,cx-x))+'px');
+  L.push({n:E,fix:1,eng:1,w:ew+8,h:eh+8,x,y})}
  for(let k=0;k<160;k++){let moved=0;
   for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],ox=(a.w+b.w)/2-Math.abs(a.x-b.x),oy=(a.h+b.h)/2-Math.abs(a.y-b.y);
    if(ox>0&&oy>0&&!(a.fix&&b.fix)){moved=1;if(oy<=ox){const s=(a.y<=b.y?1:-1)*(oy/2+.3);if(a.fix)b.y+=2*s;else if(b.fix)a.y-=2*s;else{a.y-=s;b.y+=s}}else{const s=(a.x<=b.x?1:-1)*(ox/2+.3);if(a.fix)b.x+=2*s;else if(b.fix)a.x-=2*s;else{a.x-=s;b.x+=s}}}}
   for(const a of L)if(!a.fix){a.x=Math.max(a.w/2+2,Math.min(w-a.w/2-2,a.x));a.y=Math.max(a.h/2+2,Math.min(h-a.h/2-2,a.y))}
   if(!moved)break}
- for(const a of L)if(a.fix){const q=Math.max(a.w/2,Math.min(w-a.w/2,a.x));a.n.style.left=q+'px';a.n.style.top=Math.min(h-(a.h-24)/2-2,Math.max(a.h/2-8,a.y))+'px'}else{a.n.style.left=a.x+'px';a.n.style.top=a.y+'px'}
+ for(const a of L)if(a.eng)continue;else if(a.fix){const q=Math.max(a.w/2,Math.min(w-a.w/2,a.x));a.n.style.left=q+'px';a.n.style.top=Math.min(h-(a.h-24)/2-2,Math.max(a.h/2-8,a.y))+'px'}else{a.n.style.left=a.x+'px';a.n.style.top=a.y+'px'}
 }
 setNums([75,180,12,340,18,54,150,7,1000,63]);
 $('places').innerHTML=Object.keys(COL).map(q=>`<div class="place" data-n="${Object.values(V).filter(v=>v.place==q).length}" style="--c:${COL[q]};--n:${Object.values(V).filter(v=>v.place==q).length}"><h3><b lang="nb">${q}</b><i lang="en">${PEN[q]}</i></h3><div class="views">${Object.entries(V).filter(([,v])=>v.place==q).map(([k,v])=>`<button class="view" data-map="${k}">${svg(v).replace('<svg ',`<svg id="th-${k}" `)}<div><b lang="nb">${v.nb}</b><i lang="en">${v.en}</i><span></span></div></button>`).join('')}</div></div>`).join('');
