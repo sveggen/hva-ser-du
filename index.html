@@ -1021,7 +1021,7 @@ function wayOn(){if(S.end)return step();if(need()){const q=$('pic').querySelecto
 // finishing early in the adventure asks once, the second press goes through
 function endRound(){const n=stop()?need():0;if(n&&S.warn!==S.tried){S.warn=S.tried;S.msg=`Get ${n} more ${n==1?'point':'points'} first, or press Finish round again.`;return draw()}finish(null)}
 // going on shows all the answers for five seconds, then the next place opens by itself
-let clock=null,openActs=false;
+let clock=null,openActs=true;
 const speaker=()=>{const b=$('snd');b.setAttribute('aria-label',mute?'Turn the sound on':'Turn the sound off');b.title=mute?'Sound is off':'Sound is on';b.innerHTML=`<svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M2 8h5l6-5v18l-6-5H2z" fill="currentColor"/><path d="${mute?'M17 8l7 8M24 8l-7 8':'M17 8q4 4 0 8M20.500 4.500q7 7.500 0 15'}" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg>`};
 const halt=()=>{clearInterval(clock);clock=null;document.querySelectorAll('.cd').forEach(x=>x.remove())};
 function count(){
@@ -1366,7 +1366,7 @@ function act(raw){
  if(!hit){
   const s=stop();if(s&&/^((åpne|lukk opp) (døra|døren|porten|dør|port)|gå (ut|videre|inn))$/.test(x)&&(s.door||s.gate))return wayOn();
   const near=A2.flatMap(a=>a.on).some(q=>q.s.length>5&&lev(q.s,x)<=(q.s.length>12?2:1)),noun=A2.find(a=>a.on.some(q=>x.split(' ').at(-1)==q.s.split(' ').at(-1)));
-  S.msg=near?`<span class="no">Very close.</span> Check the spelling of ${esc(said)}.`:noun?`<span class="no">Right thing,</span> but that isn’t something you can do with it here.`:`<span class="no">Nothing happens.</span> Open the list below for ideas.`;return draw()}
+  S.msg=near?`<span class="no">Very close.</span> Check the spelling of ${esc(said)}.`:noun?`<span class="no">Right thing,</span> but that isn’t something you can do with it here.`:`<span class="no">Nothing happens.</span> See the list below for ideas.`;return draw()}
  const[a,back,m]=hit,fix=(bent?` As a command it’s ${nbT(m.bare||m.s)}.`:m.bare?` With “the” it’s ${nbT(m.bare)}.`:'')+(fold(m.s)==fold(x)&&m.s!=x&&m.s!=plain?` Spelled ${nbT(m.s)}.`:'');
  if(back){
   if(!S.on[a.id]&&S.acts[a.id])S.msg=`<span class="ok">Ja!</span> ${nbT(m.s)}. It has already stopped.`;
@@ -1489,7 +1489,7 @@ function hint(){
  (S.hint[o.k]??=[]).push(left(o.k)[0]);
  S.sel=o.k;S.tried++;S.msg=`<span class="pick">${enT(o.k)}</span> <b class="clue">${esc(clue(o.k))}</b> <span class="upto">${face(o.k).replace(/ /g,'').length} letters. −1 point.</span>`;keep();draw();
 }
-function load(v,up){halt();dropWait();
+function load(v,up){halt();dropWait();openActs=true; // the list of actions starts unfolded in every new scene
  const back=S.up?.v==v?S.up:null;S=back||fresh(v);if(back)S.msg='';if(up)S.up=up;
  if(recap){S.msg=(TIP[v]?`<p style="margin-bottom:8px">${TIP[v]}</p>`:'')+recap;recap=''}
  scene();draw();$('w').value='';window.scrollTo({top:0});if(matchMedia('(pointer:fine)').matches)$('w').focus({preventScroll:true})}
